@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep the byte hashes in verification.txt identical across platforms.
+*.lean -text
+*.pdf binary

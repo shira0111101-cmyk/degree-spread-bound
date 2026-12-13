@@ -1,0 +1,75 @@
+Clean verification, started 2026-12-14T00:57:47.9622464+08:00
+Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+Mathlib v4.31.0 / fabf563a7c95a166b8d7b6efca11c8b4dc9d911f
+62FE74496423402EC98B2BFE8EDBE66FDAF6966BB95515D4158E248DEA93DDBD  D5/S3/FiniteGroups/Hall/PrescribedDifferences.lean
+'D5.S3.FiniteGroups.Hall.PrescribedDifferences.numbering_iff_sum_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+95AB8B04249876E3A6D7838D25A733A90BC329465F6318EEB1C66FB182A65DC3  D5/S3/Combinatorics/Graph/DeletionResilientCliques/ColorableInducedSubgraph.lean
+C5E289D5391C5AF19ED70AFBE5CE77DDB4FD423BF6DF9537E3E10B45D35AA87A  D5/S3/Combinatorics/Graph/DegreeSpread/GraphClasses.lean
+1CB53D4B3EDD40038728E99CD349B162A0CF333E452801D0847DFB78C95B371A  D5/S3/Combinatorics/Graph/DegreeSpread/CliqueSchedule.lean
+C18682B48DB9BA71AA77045B6A3EB6098EC102FFD84AE71CADF5AB80D4AC54D5  D5/S3/Combinatorics/Graph/DegreeSpread/CaroZarb.lean
+FCC151F2A72F1B4DFCC01E7CFC4302FAB987ED98D4DA9E6AC11BACBD7DB044A2  Bridge.lean
+F64E1241AF5C74168C512A54839EB8F012E1B0466D66FC8EF1E772C4366A5051  Narrow.lean
+107CF6876ADD853262DBE22C3F9F2AFAA115D7C7A051E6747C2C866FE01DBD36  Blocks.lean
+09C25A85522131FD1DC413A2D3B6B56696698492952FB59D2EC332C9F7938892  Profiles.lean
+C3DB25F1BA85F6F647D7EAC7A5B45B48C280286B4131C46C76548399048FAC80  Batch.lean
+46D439B9E65A686B243078AABB6F75896A8AF774C145862E88D1997B18939CBF  Capacity.lean
+AE5C6320F8C91667254DB14DDC9596B82E803918752ACFDBE03CF254E9A6F05C  Windows.lean
+993DE561E212E67E54840760C0478765F9038165E2D963EAE5A14690D2B38246  Assemble.lean
+20CA490FAF96EE6CADDF9FBF2DA49CDE9EDEF45E1559B56E6DCFB863ED71A2A8  Upper.lean
+'Sharp.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ADFDF31223465A7BA1D5B38678C2BB03E4E5963B607CCD498157370522650EE  Forced.lean
+'Sharp.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+C49FB56345E2C019BE36932F076575FA6902AE58BB80398A09D085A3A8684F2D  Builder.lean
+53E244C7DC00B03165607C818F63FB379EF21210E90A2B7E556FD5C3DBB02979  Witness.lean
+32AF242064C21F5260A47164DFBC97C17B3AEEC5BD4BEE322C51BB3C6639F1E3  Example.lean
+40134F1FE5057BF00C949ACD777930B579F8F88A6CE23D588A9DAB917EC48CB2  Result.lean
+'Sharp.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FB9DD182EF25B8EE8EB1D8C7CBB8FD594464A97887718B771CCDC7C64C1237C3  Query.lean
+def CaroZarb.IsDegenerate : {n : ℕ} → SimpleGraph (Fin n) → ℕ → Prop :=
+fun {n} G d => ∀ (s : Finset (Fin n)), s.Nonempty → ∃ v, (SimpleGraph.induce (↑s) G).degree v ≤ d
+def CaroZarb.IsMaximalDegenerate : {n : ℕ} → SimpleGraph (Fin n) → ℕ → Prop :=
+fun {n} G d => CaroZarb.IsDegenerate G d ∧ ∀ (H : SimpleGraph (Fin n)), G < H → ¬CaroZarb.IsDegenerate H d
+def CaroZarb.IsSaturatedOrder : {n : ℕ} → SimpleGraph (Fin n) → ℕ → Fin n ≃ Fin n → Prop :=
+fun {n} G d order => ∀ (i : Fin n), (CaroZarb.backNeighbors G order i).card = min d ↑i
+def CaroZarb.IsDTree : {n : ℕ} → SimpleGraph (Fin n) → ℕ → Prop :=
+fun {n} G d =>
+  d ≤ n ∧
+    ∃ order,
+      CaroZarb.IsSaturatedOrder G d order ∧ ∀ (i : Fin n), d ≤ ↑i → G.IsClique ↑(CaroZarb.backNeighbors G order i)
+def SimpleGraph.degreeWindow.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → ℕ → Finset V :=
+fun {V} [Fintype V] G k a => {v | a ≤ G.degree v ∧ G.degree v ≤ a + k}
+def SimpleGraph.degreeSpread.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → ℕ :=
+fun {V} [Fintype V] G k => (Finset.range (Fintype.card V + 1)).sup fun a => (G.degreeWindow k a).card
+def CaroZarb.maximalDegenerateSpreads : ℕ → ℕ → ℕ → Set ℕ :=
+fun n d k => {s | ∃ G, CaroZarb.IsMaximalDegenerate G d ∧ G.degreeSpread k = s}
+def CaroZarb.dTreeSpreads : ℕ → ℕ → ℕ → Set ℕ :=
+fun n d k => {s | ∃ G, CaroZarb.IsDTree G d ∧ G.degreeSpread k = s}
+def CaroZarb.MD : ℕ → ℕ → ℕ → ℕ :=
+fun n d k => sInf (CaroZarb.maximalDegenerateSpreads n d k)
+def CaroZarb.MT : ℕ → ℕ → ℕ → ℕ :=
+fun n d k => sInf (CaroZarb.dTreeSpreads n d k)
+def Sharp.ratios : Set ℝ :=
+{x | ∃ n d k, 1 ≤ d ∧ d + 1 ≤ n ∧ x = (↑(CaroZarb.MT n d k) - ↑(CaroZarb.MD n d k)) / ↑d}
+Sharp.comparison (n d k : ℕ) (_hd : 1 ≤ d) (hn : d + 1 ≤ n) :
+  CaroZarb.MD n d k ≤ CaroZarb.MT n d k ∧
+    CaroZarb.MT n d k ≤ CaroZarb.MD n d k + d ∧ (2 * d < n → CaroZarb.MT n d k ≤ CaroZarb.MD n d k + 2 * (k + 1))
+Sharp.witness (m : ℕ) (hm : 3 ≤ m) :
+  have b := m * m;
+  have d := m * b;
+  have n := d + b + b;
+  CaroZarb.MD n d 0 ≤ b ∧ d + 2 ≤ CaroZarb.MT n d 0 + 2 * b
+Sharp.optimal : IsLUB Sharp.ratios 1
+Sharp.supremum : sSup Sharp.ratios = 1
+'Sharp.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 20 source modules compiled. Axiom reports OK.
+leanchecker --fresh -v Result
+replaying Result with --fresh
+Verified. Fresh kernel replay exit code 0. Finished 2026-12-14T01:02:21.7371459+08:00

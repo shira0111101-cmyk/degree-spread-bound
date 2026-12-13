@@ -1,0 +1,6 @@
+explicit graphs 19669
+{'dense': 3400, 'x=P': 8357, 'wide': 11800, 'x<P': 7787, 'short': 125, 'pairs fill': 4230, 'middle': 4344, 'repaired rows': 2878, 'pairs limited': 114}
+m = 3 MD upper witness 9 MT lower 11
+m = 5 MD upper witness 25 MT lower 77
+m = 8 MD upper witness 64 MT lower 386
+m = 12 MD upper witness 144 MT lower 1442
